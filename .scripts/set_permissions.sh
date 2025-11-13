@@ -19,8 +19,11 @@ set_permissions() {
             info "Setting permissions for ${CH_PATH}"
             ;;
         *)
-            # TODO: Consider adding a prompt to confirm setting permissions
             warn "Setting permissions for ${CH_PATH} outside of ${DETECTED_HOMEDIR} may be unsafe."
+            if ! run_script 'question_prompt' "${PROMPT:-CLI}" N "Do you want to proceed with setting permissions for ${CH_PATH}?"; then
+                info "Skipping permissions on ${CH_PATH} due to user choice."
+                return
+            fi
             ;;
     esac
     local CH_PUID=${2:-$DETECTED_PUID}
